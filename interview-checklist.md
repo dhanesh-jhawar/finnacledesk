@@ -36,10 +36,20 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1.
+Module 1-
+My project uses a modular architecture , each with its own respective responsibilities , tasks to perform and testing is done to make sure no two tasks mix up causing any unnecessary errors.
 2.
 3.
 4.
+Module 1-
+If the API fails, my system retries up to 3 times, using exponential backoff. If all retries fail, it displays an apology message instead of crashing.
 5.
+Module 1-
+Only dummy employee and claims data is sent to the model to avoid exposing real personal information. API keys are stored securely in .env, and the employee ID is taken from the authenticated session, not the user's message.
 6.
 7.
+Module 1-
+The cost depends on the input and output tokens used, while latency depends on the number of AI calls and API response time. I track token usage, response time, and cost using LangSmith to monitor performance.
 8.
+Module 1-
+I built FinnacleDesk module by module, implementing features, testing them, and committing my progress using Git. I used Kiro's guidance and notes in guide-history, but reviewed its suggestions and made my own decisions rather than blindly accepting them.
