@@ -38,23 +38,33 @@ For each question, write two or three sentences in your own words, with one real
 1.
 Module 1-
 My project uses a modular architecture , each with its own respective responsibilities , tasks to perform and testing is done to make sure no two tasks mix up causing any unnecessary errors.
+Module 3a-
+Module 3a adds an MCP tool called get_my_expense_claims in server.py. It reads expense claims, filters them using the authenticated employee ID, sorts them by date, and returns JSON. Each part has a specific responsibility.
 2.
 Module 2-
 My system uses RAG to retrieve relevant policy documents before generating an answer. The function validates generated rule IDs against retrieved IDs, preventing hallucinated IDs like FIN-099. I also use evaluation tests to measure answer correctness
 3.
+Module 3a-
+The agent cannot choose whose expense claims to access because the tool has no input parameters. It gets asker_id from the request context, ensuring employees can only see their own claims.
 4.
 Module 1-
 If the API fails, my system retries up to 3 times, using exponential backoff. If all retries fail, it displays an apology message instead of crashing.
 5.
+Module 3a-
+The system uses only provided synthetic employee and expense data. API keys are stored in .env, and the employee ID comes from authenticated request metadata, not the user's message.
 Module 1-
 Only dummy employee and claims data is sent to the model to avoid exposing real personal information. API keys are stored securely in .env, and the employee ID is taken from the authenticated session, not the user's message.
 6.
 Module 2-
 My system uses vector embeddings and similarity search to find relevant document passages. It compares the user's query with stored passages, ranks them by relevance and retrieves the closest matches.
 7.
+Module 3a-
+The cost and latency depend on the number of AI calls and tokens used. I measure them using LangSmith, which tracks token usage, execution time, and cost.
 Module 1-
 The cost depends on the input and output tokens used, while latency depends on the number of AI calls and API response time. I track token usage, response time, and cost using LangSmith to monitor performance.
 8.
+Module 3a-
+In Module 3a, I built the get_my_expense_claims MCP tool in server.py. I used Python's CSV module, employee-ID filtering, date sorting, JSON responses, and logging, while keeping the provided tests and data files unchanged.
 Module 1-
 I built FinnacleDesk module by module, implementing features, testing them, and committing my progress using Git. I used Kiro's guidance and notes in guide-history, but reviewed its suggestions and made my own decisions rather than blindly accepting them.
 Module 2-
