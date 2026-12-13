@@ -40,12 +40,16 @@ Module 1-
 My project uses a modular architecture , each with its own respective responsibilities , tasks to perform and testing is done to make sure no two tasks mix up causing any unnecessary errors.
 Module 3a-
 Module 3a adds an MCP tool called get_my_expense_claims in server.py. It reads expense claims, filters them using the authenticated employee ID, sorts them by date, and returns JSON. Each part has a specific responsibility.
+Module 3b-
+Module 3b connects the guard and AI agent using LangGraph. The guard handles access restrictions, while the agent manages AI calls and tool execution through separate nodes.
 2.
 Module 2-
 My system uses RAG to retrieve relevant policy documents before generating an answer. The function validates generated rule IDs against retrieved IDs, preventing hallucinated IDs like FIN-099. I also use evaluation tests to measure answer correctness
 3.
 Module 3a-
 The agent cannot choose whose expense claims to access because the tool has no input parameters. It gets asker_id from the request context, ensuring employees can only see their own claims.
+Module 3b-
+The agent cannot access another employee's claims. Regex in guard.py detects other employee IDs and refuses the request before any AI call. A four-call limit prevents excessive model calls.
 4.
 Module 1-
 If the API fails, my system retries up to 3 times, using exponential backoff. If all retries fail, it displays an apology message instead of crashing.
@@ -57,12 +61,18 @@ Only dummy employee and claims data is sent to the model to avoid exposing real 
 6.
 Module 2-
 My system uses vector embeddings and similarity search to find relevant document passages. It compares the user's query with stored passages, ranks them by relevance and retrieves the closest matches.
+Module 3b-
+I used a LangGraph StateGraph to manage the workflow. It maintains state using a dictionary-like structure and uses conditional edges to decide whether to execute a tool or end the process.
 7.
 Module 3a-
 The cost and latency depend on the number of AI calls and tokens used. I measure them using LangSmith, which tracks token usage, execution time, and cost.
 Module 1-
 The cost depends on the input and output tokens used, while latency depends on the number of AI calls and API response time. I track token usage, response time, and cost using LangSmith to monitor performance.
+Module 3b-
+An answer may require two or three AI calls: selecting a tool, processing its result, and generating the final response. LangSmith tracks token usage, cost, and latency.
 8.
+Module 3b-
+I implemented refusal_for() in guard.py and answer() in agent.py. I used regex for access control and LangGraph for managing state, AI calls, tool execution, and the four-call limit.
 Module 3a-
 In Module 3a, I built the get_my_expense_claims MCP tool in server.py. I used Python's CSV module, employee-ID filtering, date sorting, JSON responses, and logging, while keeping the provided tests and data files unchanged.
 Module 1-
