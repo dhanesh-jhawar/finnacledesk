@@ -123,3 +123,9 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** (continuing from previous message)
 **Done:** Updated guide-state.md to Finish stage.
 **Decision:** Staging files now.
+
+
+## Finish, 2026-12-13T09:55:29Z
+**Student said:** (continuing from previous message)
+**Done:** Committed with message "Module 4: deciding a claim in code". Working tree clean.
+**Decision:** Module 4 complete.
