@@ -46,6 +46,8 @@ Module 3b connects the guard and AI agent using LangGraph. The guard handles acc
 Module 2-
 My system uses RAG to retrieve relevant policy documents before generating an answer. The function validates generated rule IDs against retrieved IDs, preventing hallucinated IDs like FIN-099. I also use evaluation tests to measure answer correctness
 3.
+Module 4-
+Claims cannot be automatically approved if they violate financial rules. Module 4 checks meal limits, expense age, and duplicate claims before deciding.
 Module 3a-
 The agent cannot choose whose expense claims to access because the tool has no input parameters. It gets asker_id from the request context, ensuring employees can only see their own claims.
 Module 3b-
@@ -59,11 +61,15 @@ The system uses only provided synthetic employee and expense data. API keys are 
 Module 1-
 Only dummy employee and claims data is sent to the model to avoid exposing real personal information. API keys are stored securely in .env, and the employee ID is taken from the authenticated session, not the user's message.
 6.
+Module 4-
+I used a Python set of normalized vendor and expense-date tuples for efficient duplicate detection.
 Module 2-
 My system uses vector embeddings and similarity search to find relevant document passages. It compares the user's query with stored passages, ranks them by relevance and retrieves the closest matches.
 Module 3b-
 I used a LangGraph StateGraph to manage the workflow. It maintains state using a dictionary-like structure and uses conditional edges to decide whether to execute a tool or end the process.
 7.
+Module 4-
+The cost and latency depend on AI calls and token usage. LangSmith helps track both, while Module 4's rule checks run locally without additional AI calls.
 Module 3a-
 The cost and latency depend on the number of AI calls and tokens used. I measure them using LangSmith, which tracks token usage, execution time, and cost.
 Module 1-
@@ -71,6 +77,8 @@ The cost depends on the input and output tokens used, while latency depends on t
 Module 3b-
 An answer may require two or three AI calls: selecting a tool, processing its result, and generating the final response. LangSmith tracks token usage, cost, and latency.
 8.
+Module 4-
+I implemented decide_claim() in claim_rules.py, covering FIN-001, FIN-003, and FIN-008, with vendor normalization, duplicate detection, and final approval decisions.
 Module 3b-
 I implemented refusal_for() in guard.py and answer() in agent.py. I used regex for access control and LangGraph for managing state, AI calls, tool execution, and the four-call limit.
 Module 3a-
