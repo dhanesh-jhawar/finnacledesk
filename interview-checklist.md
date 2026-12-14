@@ -36,6 +36,8 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1.
+Module 6-
+The system has a chat frontend, server, handle() function, AI agent, and specialized tools. Each part has a separate responsibility, making the system modular, easier to test, and more secure. I avoided unnecessary components to keep the architecture simple.
 Module 1-
 My project uses a modular architecture , each with its own respective responsibilities , tasks to perform and testing is done to make sure no two tasks mix up causing any unnecessary errors.
 Module 3a-
@@ -72,6 +74,8 @@ My system uses vector embeddings and similarity search to find relevant document
 Module 3b-
 I used a LangGraph StateGraph to manage the workflow. It maintains state using a dictionary-like structure and uses conditional edges to decide whether to execute a tool or end the process.
 7.
+Module 6-
+I measure token usage, response time, and API cost for each answer. I use LangSmith and the evaluation report to track cost and latency. Module 3b may need two or three AI calls because it involves multiple reasoning and tool-execution steps.
 Module 4-
 The cost and latency depend on AI calls and token usage. LangSmith helps track both, while Module 4's rule checks run locally without additional AI calls.
 Module 3a-
@@ -81,6 +85,8 @@ The cost depends on the input and output tokens used, while latency depends on t
 Module 3b-
 An answer may require two or three AI calls: selecting a tool, processing its result, and generating the final response. LangSmith tracks token usage, cost, and latency.
 8.
+Module 6-
+I built the project module by module, covering the chat interface, backend, AI agent, policy retrieval, claim processing, secure approvals, and evaluations. I followed Kiro's guidance, maintained Git tags, tested each module, and documented decisions in guide-history.
 Module 5-
 I built the project module by module, implementing the chat interface, backend, AI agent, policy retrieval, claim handling, and secure manager approvals. I used Kiro's guidance and recommendations, tested each module, maintained Git tags, and documented my implementation decisions in guide-history.
 Module 4-
