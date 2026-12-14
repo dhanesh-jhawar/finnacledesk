@@ -59,7 +59,7 @@ uv run ask.py "Yes, file it" --as E012
 - Not implementing additional validation rules beyond the three specified
 - Not building a UI for rule configuration
 - Not adding logging (keep the function pure)
-
+ 
 ## Implementation Order
 
 1. Write the vendor normalization helper
