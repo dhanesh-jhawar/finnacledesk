@@ -46,6 +46,8 @@ Module 3b connects the guard and AI agent using LangGraph. The guard handles acc
 Module 2-
 My system uses RAG to retrieve relevant policy documents before generating an answer. The function validates generated rule IDs against retrieved IDs, preventing hallucinated IDs like FIN-099. I also use evaluation tests to measure answer correctness
 3.
+Module 5-
+The agent cannot access arbitrary employee IDs or approve claims independently. Restrictions are enforced through the claims tool, refusal checks before AI calls, a 4-call limit, and manager approval. Only authorized decisions can update claim status.
 Module 4-
 Claims cannot be automatically approved if they violate financial rules. Module 4 checks meal limits, expense age, and duplicate claims before deciding.
 Module 3a-
@@ -61,6 +63,8 @@ The system uses only provided synthetic employee and expense data. API keys are 
 Module 1-
 Only dummy employee and claims data is sent to the model to avoid exposing real personal information. API keys are stored securely in .env, and the employee ID is taken from the authenticated session, not the user's message.
 6.
+Module 5-
+I use a relevance-based search algorithm to find the closest matching policy passages. I also use sets/lists to track valid rule IDs and remove fabricated IDs. For approvals, a conditional SQL UPDATE ensures first-click-wins.
 Module 4-
 I used a Python set of normalized vendor and expense-date tuples for efficient duplicate detection.
 Module 2-
@@ -77,6 +81,8 @@ The cost depends on the input and output tokens used, while latency depends on t
 Module 3b-
 An answer may require two or three AI calls: selecting a tool, processing its result, and generating the final response. LangSmith tracks token usage, cost, and latency.
 8.
+Module 5-
+I built the project module by module, implementing the chat interface, backend, AI agent, policy retrieval, claim handling, and secure manager approvals. I used Kiro's guidance and recommendations, tested each module, maintained Git tags, and documented my implementation decisions in guide-history.
 Module 4-
 I implemented decide_claim() in claim_rules.py, covering FIN-001, FIN-003, and FIN-008, with vendor normalization, duplicate detection, and final approval decisions.
 Module 3b-
