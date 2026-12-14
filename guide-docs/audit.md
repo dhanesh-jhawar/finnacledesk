@@ -288,3 +288,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 5: the manager decides"."
 **Done:** Implemented all four functions in links.py. All tests pass: 9/9 Module 5 tests, 59/59 total tests. Manual verification shows approval links work and second click changes nothing.
 **Decision:** Moving to Finish stage, preparing for commit.
+
+## Finish, 2026-12-14T05:09:46Z
+**Student said:** (implicit approval via commit instruction)
+**Done:** Committed 7 files: links.py and all guide-docs. Key check found no API keys. Working directory is clean.
+**Decision:** Module 5 complete.
